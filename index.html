@@ -47,6 +47,7 @@
   .cell .k { color:var(--dim); font-size:12.5px; }
   .cell .v { font-size:16.5px; color:#4c5570; direction:ltr; text-align:left; font-family:"Cascadia Mono", Consolas, "Courier New", monospace; }
   .cell .v b { color:var(--indigo); font-weight:600; }
+  .cell .v.ar { direction:rtl; text-align:right; font-family:inherit; font-size:15px; }
   .msg { min-height:20px; font-size:13.5px; margin-top:10px; }
   .msg.bad { color:#c2517a; }
   .msg.good { color:#5f8f74; }
@@ -117,7 +118,7 @@
   كل الأرقام من <span class="ltr">lib.js</span>، نفس الملف اللي الاختبارات بتشتغل عليه · مشروع من <b>عامر كريم</b> · <span class="ltr">MIT</span>
 </footer>
 
-<script src="lib.js?v=20261212"></script>
+<script src="lib.js?v=20261212c"></script>
 <script>
 (function () {
   function $(id) { return document.getElementById(id); }
@@ -126,7 +127,7 @@
     if (v === null || v === undefined) return '—';
     if (Object.is(v, -0)) v = 0;
     if (v === 0) return '0';
-    if (Math.abs(v) >= 1e7 || Math.abs(v) < 1e-4) return v.toExponential(3);
+    if (Math.abs(v) >= 1e9 || Math.abs(v) < 1e-4) return v.toExponential(3);
     return String(Number(v.toPrecision(8)));
   }
   function clear(ids, msgId, err) {
@@ -153,9 +154,10 @@
       $('gsumOut').innerHTML = '<b>' + fmt(r.sum) + '</b>';
       $('glastOut').textContent = fmt(r.last);
       $('gchkOut').textContent = fmt(r.check);
-      var inf = '—';
-      try { inf = fmt(Sigma.infiniteGeometric(a, ratio).sum); } catch (err) { inf = 'مش بيتقارب'; }
+      var inf = '—', converged = true;
+      try { inf = fmt(Sigma.infiniteGeometric(a, ratio).sum); } catch (err) { inf = 'مش بيتقارب'; converged = false; }
       $('ginfOut').textContent = inf;
+      $('ginfOut').className = converged ? 'v' : 'v ar';
       note('msg2', 'المجموع ' + iso(fmt(r.sum)) + ' والحد الأخير ' + iso(fmt(r.last)) + (r.ratioIsOne ? '، والأساس واحد فالمجموع الحد الأول في عدد الحدود.' : '، والمجموع اللانهائي ' + iso(inf) + '.'));
     } catch (e) { clear(['gsumOut', 'glastOut', 'gchkOut', 'ginfOut'], 'msg2', e); }
   }
