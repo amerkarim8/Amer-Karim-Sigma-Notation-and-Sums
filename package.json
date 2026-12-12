@@ -1,0 +1,10 @@
+{
+  "name": "amer-karim-sigma-notation-and-sums",
+  "version": "1.0.0",
+  "description": "Sigma notation in Arabic: arithmetic and geometric sums, the standard sums of k, k squared and k cubed, and the check against adding the terms one by one",
+  "main": "lib.js",
+  "scripts": { "test": "node --test" },
+  "keywords": ["maths", "series", "sigma notation", "summation", "arabic", "thanawiya"],
+  "author": "Amer Karim",
+  "license": "MIT"
+}
